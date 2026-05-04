@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
+        <h2>AI Attendance</h2>
+
+        <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('attendance_page') }}">📸 Attendance</a>
+        <a href="{{ url_for('register') }}">👤 Register</a>
+        <a href="{{ url_for('report') }}">📊 Report</a>
+        <a href="{{ url_for('chart') }}">📈 Analytics</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <h1>Welcome to AI Attendance Dashboard</h1>
+        <p style="color:#94a3b8;">Manage students, track attendance, and view analytics</p>
+
+        <!-- ================= CARDS ================= -->
+        <div class="cards">
+
+            <a href="{{ url_for('register') }}" class="card">
+                <h2>👥 Students</h2>
+                <p>Register & Manage Students</p>
+            </a>
+
+            <a href="{{ url_for('attendance_page') }}" class="card">
+                <h2>📅 Today Attendance</h2>
+                <p>Start AI Attendance</p>
+            </a>
+
+            <a href="{{ url_for('report') }}" class="card">
+                <h2>📊 Reports</h2>
+                <p>View Attendance Records</p>
+            </a>
+
+            <a href="{{ url_for('chart') }}" class="card">
+                <h2>🤖 AI Analytics</h2>
+                <p>View Charts & Insights</p>
+            </a>
+
+        </div>
+
+        <!-- ================= EXTRA INFO ================= -->
+        <div style="margin-top:40px;">
+            <h3>System Status</h3>
+            <p style="color:#38bdf8;">✔ AI Camera Ready</p>
+            <p style="color:#22c55e;">✔ System Running</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

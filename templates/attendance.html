@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Attendance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <h2>AI Attendance</h2>
+
+        <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('attendance_page') }}">📸 Attendance</a>
+        <a href="{{ url_for('register') }}">👤 Register</a>
+        <a href="{{ url_for('report') }}">📊 Report</a>
+        <a href="{{ url_for('chart') }}">📈 Analytics</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main">
+
+        <h1>📸 AI Attendance System</h1>
+        <p style="color:#94a3b8;">Enter subject and start automatic face attendance</p>
+
+        <!-- ===== SUBJECT INPUT ===== -->
+        <form action="{{ url_for('start_attendance') }}" method="POST" style="margin-top:20px;">
+            <input type="text" name="subject" placeholder="Enter Subject Name" required>
+            <button type="submit">Start Attendance</button>
+        </form>
+
+        <!-- ===== CAMERA ===== -->
+        <div style="margin-top:30px;">
+            <img src="{{ url_for('video') }}" class="camera">
+        </div>
+
+        <!-- ===== DETECTED NAME ===== -->
+        <h2 style="margin-top:20px;">
+            Detected: <span id="name">None</span>
+        </h2>
+
+    </div>
+
+</div>
+
+<!-- ===== LIVE NAME UPDATE ===== -->
+<script>
+setInterval(() => {
+    fetch('/get_name')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('name').innerText = data.name;
+    });
+}, 1000);
+</script>
+
+</body>
+</html>
