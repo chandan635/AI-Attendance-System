@@ -6,21 +6,23 @@
 </head>
 <body>
 
-<div class="overlay">
-    <div class="container">
-        <h2>Attendance Report</h2>
+<div class="app">
 
-        {% if data and data|length > 1 %}
-        <table>
-            <tr>
-                <th>Name</th>
-                <th>Subject</th>
-                <th>Time</th>
-                <th>Date</th>
-                <th>Status</th>
-            </tr>
+<div class="sidebar">
+    <h2>AI Attendance</h2>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/attendance_page">📸 Attendance</a>
+    <a href="/register">👤 Register</a>
+    <a href="/report">📊 Report</a>
+    <a href="/chart">📈 Analytics</a>
+</div>
 
-            {% for row in data[1:] %}
+<div class="main">
+    <h1>📊 Attendance Report</h1>
+
+    <div class="card">
+        <table border="1" width="100%">
+            {% for row in data %}
             <tr>
                 {% for col in row %}
                 <td>{{ col }}</td>
@@ -28,13 +30,9 @@
             </tr>
             {% endfor %}
         </table>
-        {% else %}
-            <p>No attendance records found.</p>
-        {% endif %}
-
-        <br><br>
-        <a href="/">Back</a>
     </div>
+
+</div>
 </div>
 
 </body>

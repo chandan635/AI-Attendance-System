@@ -1,15 +1,9 @@
-/* ===== RESET ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* ===== BODY ===== */
+/* ===== GLOBAL ===== */
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #0f172a;
-    color: #e2e8f0;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #9333ea);
+    color: white;
 }
 
 /* ===== APP LAYOUT ===== */
@@ -19,146 +13,164 @@ body {
 
 /* ===== SIDEBAR ===== */
 .sidebar {
-    width: 230px;
+    width: 240px;
     height: 100vh;
-    background: #020617;
+    background: rgba(0,0,0,0.7);
     padding: 20px;
     position: fixed;
-    left: 0;
-    top: 0;
 }
 
 .sidebar h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #38bdf8;
+    margin-bottom: 20px;
 }
 
 .sidebar a {
     display: block;
-    padding: 12px;
-    margin: 10px 0;
+    padding: 10px;
     color: #cbd5f5;
     text-decoration: none;
-    border-radius: 8px;
-    transition: 0.2s;
+    border-radius: 5px;
+    margin-bottom: 5px;
 }
 
 .sidebar a:hover {
-    background: #1e293b;
+    background: #6366f1;
+    color: white;
 }
 
 /* ===== MAIN ===== */
 .main {
-    margin-left: 250px;
+    margin-left: 260px;
     padding: 30px;
     width: 100%;
 }
 
-/* ===== CARDS ===== */
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 30px;
-}
-
+/* ===== CARD ===== */
 .card {
-    background: #1e293b;
+    background: rgba(255,255,255,0.1);
     padding: 20px;
-    width: 220px;
     border-radius: 12px;
-    text-decoration: none;
-    color: white;
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.card:hover {
-    background: #334155;
-    transform: translateY(-5px);
-}
-
-.card h2 {
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #94a3b8;
-    font-size: 14px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 /* ===== BUTTON ===== */
 button {
     padding: 10px 20px;
-    background: #38bdf8;
+    background: #6366f1;
+    color: white;
     border: none;
-    color: #020617;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #0ea5e9;
+    background: #4f46e5;
 }
 
-/* ===== FORM INPUT ===== */
+/* ===== INPUT ===== */
 input {
     padding: 10px;
-    margin: 10px;
     width: 250px;
     border-radius: 6px;
     border: none;
+    outline: none;
 }
 
 /* ===== CAMERA ===== */
 .camera {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     border-radius: 10px;
-    border: 3px solid #38bdf8;
-    margin-top: 20px;
+    border: 2px solid white;
+}
+
+/* ===== STATUS ===== */
+#status {
+    margin-top: 10px;
+    font-weight: bold;
 }
 
 /* ===== TABLE ===== */
 table {
-    width: 100%;
-    margin-top: 20px;
     border-collapse: collapse;
-    background: #1e293b;
-    border-radius: 10px;
-    overflow: hidden;
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.05);
 }
 
 th, td {
-    padding: 12px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
     text-align: center;
 }
 
 th {
-    background: #020617;
-    color: #38bdf8;
+    background: rgba(255,255,255,0.2);
 }
 
-tr:nth-child(even) {
-    background: #334155;
+/* ===== STATS (DASHBOARD) ===== */
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-/* ===== HEADINGS ===== */
-h1 {
-    margin-bottom: 10px;
+.stat-box {
+    flex: 1;
+    min-width: 150px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
 }
 
-h2 {
-    margin-top: 20px;
+/* ===== POPUP ===== */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
 }
 
-/* ===== SCROLL FIX ===== */
+.popup-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    color: black;
+    min-width: 300px;
+}
+
+/* ===== SCROLLBAR (MODERN) ===== */
 ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: #6366f1;
     border-radius: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px){
+    .sidebar {
+        width: 180px;
+    }
+
+    .main {
+        margin-left: 200px;
+    }
+
+    .camera {
+        width: 100%;
+    }
 }

@@ -1,44 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Analytics Dashboard</title>
+    <title>Analytics</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <div class="app">
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-        <h2>AI Attendance</h2>
+<div class="sidebar">
+    <h2>AI Attendance</h2>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/attendance_page">📸 Attendance</a>
+    <a href="/register">👤 Register</a>
+    <a href="/report">📊 Report</a>
+    <a href="/chart">📈 Analytics</a>
+</div>
 
-        <a href="{{ url_for('home') }}">🏠 Dashboard</a>
-        <a href="{{ url_for('attendance_page') }}">📸 Attendance</a>
-        <a href="{{ url_for('register') }}">👤 Register</a>
-        <a href="{{ url_for('report') }}">📊 Report</a>
-        <a href="{{ url_for('chart') }}">📈 Analytics</a>
-        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+<div class="main">
+    <h1>📈 Attendance Analytics</h1>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='chart.png') }}" width="500">
     </div>
 
-    <!-- MAIN -->
-    <div class="main">
-
-        <h1>📈 Attendance Analytics</h1>
-        <p style="color:#94a3b8;">Visual representation of student attendance</p>
-
-        <div style="margin-top:30px;">
-
-            {% if chart_exists %}
-                <img src="{{ url_for('static', filename='chart.png') }}" 
-                     style="width:70%; border-radius:10px; border:2px solid white;">
-            {% else %}
-                <h3>No attendance data available</h3>
-            {% endif %}
-
-        </div>
-
-    </div>
-
+</div>
 </div>
 
 </body>

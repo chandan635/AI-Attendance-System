@@ -1,68 +1,577 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
+<html lang="en">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AI Attendance Dashboard
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:#0f172a;
+            color:white;
+        }
+
+        /* ================================= */
+        /* SIDEBAR */
+        /* ================================= */
+
+        .sidebar{
+
+            width:260px;
+            height:100vh;
+            background:#1e293b;
+            position:fixed;
+            left:0;
+            top:0;
+            padding:20px;
+            overflow:auto;
+        }
+
+        .logo{
+
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .logo h1{
+
+            color:#38bdf8;
+            font-size:28px;
+        }
+
+        .logo p{
+
+            color:#cbd5e1;
+            margin-top:5px;
+        }
+
+        .sidebar a{
+
+            text-decoration:none;
+        }
+
+        .menu-btn{
+
+            width:100%;
+            padding:15px;
+            margin-top:15px;
+            border:none;
+            border-radius:12px;
+            background:#334155;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .menu-btn:hover{
+
+            background:#38bdf8;
+        }
+
+        /* ================================= */
+        /* MAIN */
+        /* ================================= */
+
+        .main{
+
+            margin-left:280px;
+            padding:30px;
+        }
+
+        .topbar{
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .topbar h2{
+
+            font-size:32px;
+        }
+
+        .admin-box{
+
+            background:#1e293b;
+            padding:12px 20px;
+            border-radius:12px;
+        }
+
+        /* ================================= */
+        /* CARDS */
+        /* ================================= */
+
+        .cards{
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+            margin-top:30px;
+        }
+
+        .card{
+
+            background:#1e293b;
+            padding:25px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.4);
+        }
+
+        .card h3{
+
+            color:#cbd5e1;
+        }
+
+        .card h1{
+
+            margin-top:10px;
+            font-size:40px;
+            color:#38bdf8;
+        }
+
+        /* ================================= */
+        /* SECTION */
+        /* ================================= */
+
+        .section{
+
+            margin-top:40px;
+            background:#1e293b;
+            padding:25px;
+            border-radius:20px;
+        }
+
+        .section h2{
+
+            margin-bottom:20px;
+            color:#38bdf8;
+        }
+
+        .section img{
+
+            width:100%;
+            border-radius:15px;
+        }
+
+        /* ================================= */
+        /* FEATURE GRID */
+        /* ================================= */
+
+        .feature-grid{
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .feature-box{
+
+            background:#334155;
+            padding:20px;
+            border-radius:15px;
+        }
+
+        .feature-box h3{
+
+            color:#38bdf8;
+            margin-bottom:10px;
+        }
+
+        .feature-box p{
+
+            color:#e2e8f0;
+            line-height:1.6;
+        }
+
+        /* ================================= */
+        /* FOOTER */
+        /* ================================= */
+
+        .footer{
+
+            text-align:center;
+            margin-top:40px;
+            color:gray;
+        }
+
+        /* ================================= */
+        /* MOBILE */
+        /* ================================= */
+
+        @media(max-width:900px){
+
+            .sidebar{
+
+                width:100%;
+                height:auto;
+                position:relative;
+            }
+
+            .main{
+
+                margin-left:0;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<div class="app">
+<!-- ===================================== -->
+<!-- SIDEBAR -->
+<!-- ===================================== -->
 
-    <!-- ================= SIDEBAR ================= -->
-    <div class="sidebar">
-        <h2>AI Attendance</h2>
+<div class="sidebar">
 
-        <a href="{{ url_for('home') }}">🏠 Dashboard</a>
-        <a href="{{ url_for('attendance_page') }}">📸 Attendance</a>
-        <a href="{{ url_for('register') }}">👤 Register</a>
-        <a href="{{ url_for('report') }}">📊 Report</a>
-        <a href="{{ url_for('chart') }}">📈 Analytics</a>
-        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    <div class="logo">
+
+        <h1>
+            AI Attendance
+        </h1>
+
+        <p>
+            Smart Management System
+        </p>
+
     </div>
 
-    <!-- ================= MAIN ================= -->
-    <div class="main">
+    <a href="/">
 
-        <h1>Welcome to AI Attendance Dashboard</h1>
-        <p style="color:#94a3b8;">Manage students, track attendance, and view analytics</p>
+        <button class="menu-btn">
 
-        <!-- ================= CARDS ================= -->
-        <div class="cards">
+            Dashboard
 
-            <a href="{{ url_for('register') }}" class="card">
-                <h2>👥 Students</h2>
-                <p>Register & Manage Students</p>
-            </a>
+        </button>
 
-            <a href="{{ url_for('attendance_page') }}" class="card">
-                <h2>📅 Today Attendance</h2>
-                <p>Start AI Attendance</p>
-            </a>
+    </a>
 
-            <a href="{{ url_for('report') }}" class="card">
-                <h2>📊 Reports</h2>
-                <p>View Attendance Records</p>
-            </a>
+    <a href="/register">
 
-            <a href="{{ url_for('chart') }}" class="card">
-                <h2>🤖 AI Analytics</h2>
-                <p>View Charts & Insights</p>
-            </a>
+        <button class="menu-btn">
+
+            Register Student
+
+        </button>
+
+    </a>
+
+    <a href="/attendance_page">
+
+        <button class="menu-btn">
+
+            Start Attendance
+
+        </button>
+
+    </a>
+
+    <a href="/report">
+
+        <button class="menu-btn">
+
+            Attendance Report
+
+        </button>
+
+    </a>
+
+    <a href="/chart">
+
+        <button class="menu-btn">
+
+            Analytics
+
+        </button>
+
+    </a>
+
+    <a href="/predict">
+
+        <button class="menu-btn">
+
+            AI Prediction
+
+        </button>
+
+    </a>
+
+    <a href="/eligibility">
+
+        <button class="menu-btn">
+
+            Exam Eligibility
+
+        </button>
+
+    </a>
+
+    <a href="/behavior">
+
+        <button class="menu-btn">
+
+            AI Behavior Analysis
+
+        </button>
+
+    </a>
+
+    <a href="/download">
+
+        <button class="menu-btn">
+
+            Download Report
+
+        </button>
+
+    </a>
+
+    <a href="/logout">
+
+        <button class="menu-btn">
+
+            Logout
+
+        </button>
+
+    </a>
+
+</div>
+
+<!-- ===================================== -->
+<!-- MAIN -->
+<!-- ===================================== -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                Smart AI Dashboard
+            </h2>
+
+            <p style="margin-top:5px; color:#cbd5e1;">
+
+                Face Recognition Attendance System
+
+            </p>
 
         </div>
 
-        <!-- ================= EXTRA INFO ================= -->
-        <div style="margin-top:40px;">
-            <h3>System Status</h3>
-            <p style="color:#38bdf8;">✔ AI Camera Ready</p>
-            <p style="color:#22c55e;">✔ System Running</p>
+        <div class="admin-box">
+
+            Admin Panel
+
         </div>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>
+                Total Students
+            </h3>
+
+            <h1 id="students">
+
+                0
+
+            </h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                Today's Attendance
+            </h3>
+
+            <h1 id="today">
+
+                0
+
+            </h1>
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+                AI Status
+            </h3>
+
+            <h1>
+
+                ACTIVE
+
+            </h1>
+
+        </div>
+
+    </div>
+
+    <!-- ANALYTICS -->
+
+    <div class="section">
+
+        <h2>
+            Attendance Analytics
+        </h2>
+
+        <img src="/static/chart.png">
+
+    </div>
+
+    <!-- FEATURES -->
+
+    <div class="section">
+
+        <h2>
+            Advanced AI Features
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-box">
+
+                <h3>
+                    Face Recognition
+                </h3>
+
+                <p>
+                    Automatic AI based face detection and attendance marking.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <h3>
+                    Geo Location
+                </h3>
+
+                <p>
+                    Attendance only works inside authorized location.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <h3>
+                    AI Prediction
+                </h3>
+
+                <p>
+                    Predicts student performance using machine learning.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <h3>
+                    Exam Eligibility
+                </h3>
+
+                <p>
+                    Automatically checks attendance eligibility for exams.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <h3>
+                    Behavior Analysis
+                </h3>
+
+                <p>
+                    Detects sleeping students and attention level using AI.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <h3>
+                    Analytics Dashboard
+                </h3>
+
+                <p>
+                    Visual attendance reports and smart analytics system.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <h3>
+            AI Attendance Management System
+        </h3>
 
     </div>
 
 </div>
 
+<!-- ===================================== -->
+<!-- LIVE STATS -->
+<!-- ===================================== -->
+
+<script>
+
+async function loadStats(){
+
+    let response = await fetch('/stats')
+
+    let data = await response.json()
+
+    document.getElementById("students").innerHTML =
+    data.students
+
+    document.getElementById("today").innerHTML =
+    data.today
+}
+
+loadStats()
+
+setInterval(loadStats, 3000)
+
+</script>
+
 </body>
+
 </html>

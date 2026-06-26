@@ -1,164 +1,536 @@
-# main.py
+# ==========================================
+# AI ATTENDANCE SYSTEM
+# COMPLETE FINAL main.py
+# ==========================================
 
 import cv2
 import os
+import csv
+import time
+import smtplib
 import numpy as np
+
+from email.mime.text import MIMEText
 from datetime import datetime
 
-detected_name = "None"
+# ==========================================
+# GLOBAL VARIABLES
+# ==========================================
 
-face_cascade = cv2.CascadeClassifier(
-    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+detected_name = "Waiting..."
+status = "Camera Ready"
+
+# ==========================================
+# CREATE FOLDERS
+# ==========================================
+
+os.makedirs("TrainingImages", exist_ok=True)
+os.makedirs("Attendance", exist_ok=True)
+os.makedirs("Trainer", exist_ok=True)
+
+# ==========================================
+# FACE DETECTOR
+# ==========================================
+
+face_detector = cv2.CascadeClassifier(
+
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+
 )
 
-# =========================
-# CAPTURE + TRAIN (ONLY ONCE)
-# =========================
+# ==========================================
+# FACE RECOGNIZER
+# ==========================================
+
+recognizer = cv2.face.LBPHFaceRecognizer_create()
+
+# ==========================================
+# EMAIL FUNCTION
+# ==========================================
+
+def send_email(student, subject, time_now):
+
+    try:
+
+        sender_email = "chanduchandan86354@gmail.com"
+
+        app_password = "pjne fpic bcxy etlr"
+
+        receiver_email = "chanduchandan86354@gmail.com"
+
+        body = f"""
+
+Attendance Marked Successfully
+
+Student : {student}
+
+Subject : {subject}
+
+Time : {time_now}
+
+"""
+
+        msg = MIMEText(body)
+
+        msg['Subject'] = "AI Attendance System"
+        msg['From'] = sender_email
+        msg['To'] = receiver_email
+
+        server = smtplib.SMTP(
+
+            "smtp.gmail.com",
+            587
+
+        )
+
+        server.starttls()
+
+        server.login(
+
+            sender_email,
+            app_password
+
+        )
+
+        server.sendmail(
+
+            sender_email,
+            receiver_email,
+            msg.as_string()
+
+        )
+
+        server.quit()
+
+        print("✅ Email Sent")
+
+    except Exception as e:
+
+        print("❌ Email Error:", e)
+
+# ==========================================
+# CAPTURE FACE
+# ==========================================
+
 def capture_face(name):
-    cap = cv2.VideoCapture(0)
 
-    if not os.path.exists("TrainingImages"):
-        os.makedirs("TrainingImages")
+    cam = cv2.VideoCapture(
 
-    count = 0
-    name = name.upper()
+        0,
+        cv2.CAP_DSHOW
 
-    while count < 10:
-        success, img = cap.read()
-        if not success:
-            break
+    )
 
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        faces = face_cascade.detectMultiScale(gray, 1.3, 5)
+    if not cam.isOpened():
+
+        print("❌ Camera Not Working")
+
+        return
+
+    sample_count = 0
+
+    face_id = int(time.time())
+
+    print("📸 Capturing Face...")
+
+    while True:
+
+        ret, frame = cam.read()
+
+        if not ret:
+
+            continue
+
+        gray = cv2.cvtColor(
+
+            frame,
+            cv2.COLOR_BGR2GRAY
+
+        )
+
+        faces = face_detector.detectMultiScale(
+
+            gray,
+            1.3,
+            5
+
+        )
 
         for (x, y, w, h) in faces:
+
+            sample_count += 1
+
             face = gray[y:y+h, x:x+w]
-            cv2.imwrite(f"TrainingImages/{name}_{count}.jpg", face)
-            count += 1
 
-        cv2.imshow("Capturing Face", img)
+            file_name = f"TrainingImages/{name}_{face_id}_{sample_count}.jpg"
 
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+            cv2.imwrite(
+
+                file_name,
+                face
+
+            )
+
+            cv2.rectangle(
+
+                frame,
+                (x, y),
+                (x+w, y+h),
+                (0,255,0),
+                2
+
+            )
+
+            cv2.putText(
+
+                frame,
+                f"Samples: {sample_count}",
+                (x, y-10),
+
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.8,
+
+                (0,255,0),
+                2
+
+            )
+
+        cv2.imshow(
+
+            "Face Capture",
+            frame
+
+        )
+
+        if cv2.waitKey(1) == 13 or sample_count >= 50:
+
             break
 
-    cap.release()
+    cam.release()
+
     cv2.destroyAllWindows()
 
-    train_model()   # ✅ TRAIN ONCE AFTER CAPTURE
+    train_model()
 
-
-# =========================
+# ==========================================
 # TRAIN MODEL
-# =========================
+# ==========================================
+
 def train_model():
-    path = "TrainingImages"
 
     faces = []
     ids = []
-    labels = {}
-    current_id = 0
 
-    for file in os.listdir(path):
-        img_path = os.path.join(path, file)
-        gray = cv2.imread(img_path, 0)
+    image_paths = [
 
-        name = file.split("_")[0]
+        os.path.join(
+            "TrainingImages",
+            f
+        )
 
-        if name not in labels:
-            labels[name] = current_id
-            current_id += 1
+        for f in os.listdir("TrainingImages")
+    ]
 
-        id_ = labels[name]
+    for image_path in image_paths:
 
-        faces.append(gray)
-        ids.append(id_)
+        gray_img = cv2.imread(
 
-    recognizer = cv2.face.LBPHFaceRecognizer_create()
-    recognizer.train(faces, np.array(ids))
+            image_path,
+            cv2.IMREAD_GRAYSCALE
 
-    os.makedirs("model", exist_ok=True)
-    recognizer.save("model/trainer.yml")
+        )
 
-    np.save("model/labels.npy", labels)
+        if gray_img is None:
 
-    print("✅ Model Trained")
+            continue
 
+        try:
 
-# =========================
-# LOAD MODEL
-# =========================
-def load_model():
-    recognizer = cv2.face.LBPHFaceRecognizer_create()
-    recognizer.read("model/trainer.yml")
+            file_name = os.path.split(image_path)[-1]
 
-    labels = np.load("model/labels.npy", allow_pickle=True).item()
-    reverse = {v: k for k, v in labels.items()}
+            parts = file_name.split("_")
 
-    return recognizer, reverse
+            # Example:
+            # Chandan_1747661000_1.jpg
 
+            face_id = int(parts[1])
 
-# =========================
-# MARK ATTENDANCE
-# =========================
-def mark_attendance(name, subject):
-    os.makedirs("Attendance", exist_ok=True)
-    file = "Attendance/Attendance.csv"
+            faces.append(gray_img)
 
-    if not os.path.exists(file):
-        with open(file, "w") as f:
-            f.write("Name,Subject,Time,Date,Status\n")
+            ids.append(face_id)
 
-    with open(file, "r+") as f:
-        lines = f.readlines()
-        names = [line.split(",")[0] for line in lines]
+        except Exception as e:
 
-        if name not in names:
-            now = datetime.now()
-            f.write(f"\n{name},{subject},{now.strftime('%H:%M:%S')},{now.strftime('%d-%m-%Y')},Present")
+            print("Image Skip:", file_name)
 
+            continue
 
-# =========================
-# START ATTENDANCE
-# =========================
-def start_camera(subject):
-    global detected_name
+    if len(faces) == 0:
 
-    if not os.path.exists("model/trainer.yml"):
-        print("❌ Train model first")
+        print("❌ No Faces Found")
+
         return
 
-    recognizer, labels = load_model()
+    recognizer.train(
 
-    cap = cv2.VideoCapture(0)
-    marked = []
+        faces,
+        np.array(ids)
+
+    )
+
+    recognizer.save(
+
+        "Trainer/trainer.yml"
+
+    )
+
+    print("✅ Model Trained Successfully")
+# ==========================================
+# GET NAME FROM ID
+# ==========================================
+
+def get_name_by_id(face_id):
+
+    try:
+
+        for file in os.listdir("TrainingImages"):
+
+            parts = file.split("_")
+
+            if len(parts) >= 3:
+
+                name = parts[0]
+
+                stored_id = int(parts[1])
+
+                if stored_id == face_id:
+
+                    return name
+
+    except Exception as e:
+
+        print("Name Error:", e)
+
+    return "Unknown"
+# ==========================================
+# ATTENDANCE CAMERA
+# ==========================================
+
+def start_camera(subject):
+
+    global detected_name
+    global status
+
+    if not os.path.exists(
+
+        "Trainer/trainer.yml"
+
+    ):
+
+        print("❌ Train Model First")
+
+        return
+
+    recognizer.read(
+
+        "Trainer/trainer.yml"
+
+    )
+
+    cam = cv2.VideoCapture(
+
+        0,
+        cv2.CAP_DSHOW
+
+    )
+
+    if not cam.isOpened():
+
+        print("❌ Cannot Access Camera")
+
+        return
+
+    print("✅ Attendance Camera Started")
+
+    marked_students = set()
 
     while True:
-        success, img = cap.read()
-        if not success:
-            break
 
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        faces = face_cascade.detectMultiScale(gray, 1.2, 5)
+        ret, frame = cam.read()
+
+        if not ret:
+
+            continue
+
+        gray = cv2.cvtColor(
+
+            frame,
+            cv2.COLOR_BGR2GRAY
+
+        )
+
+        faces = face_detector.detectMultiScale(
+
+            gray,
+            1.2,
+            5
+
+        )
 
         for (x, y, w, h) in faces:
+
             face = gray[y:y+h, x:x+w]
 
-            id_, conf = recognizer.predict(face)
+            face_id, confidence = recognizer.predict(face)
 
-            if conf < 70:
-                name = labels[id_]
+            if confidence < 60:
+
+                name = get_name_by_id(face_id)
+
                 detected_name = name
 
-                if name not in marked:
-                    mark_attendance(name, subject)
-                    marked.append(name)
+                # ==================================
+                # ALREADY MARKED CHECK
+                # ==================================
+
+                if name in marked_students:
+
+                    status = "Already Marked"
+
+                    color = (0,255,255)
+
+                else:
+
+                    now = datetime.now()
+
+                    time_now = now.strftime("%H:%M:%S")
+
+                    date_now = now.strftime("%d-%m-%Y")
+
+                    file_path = "Attendance/Attendance.csv"
+
+                    file_exists = os.path.isfile(file_path)
+
+                    with open(
+
+                        file_path,
+                        "a",
+                        newline=''
+
+                    ) as f:
+
+                        writer = csv.writer(f)
+
+                        if not file_exists:
+
+                            writer.writerow([
+
+                                "Name",
+                                "Subject",
+                                "Time",
+                                "Date"
+
+                            ])
+
+                        writer.writerow([
+
+                            name,
+                            subject,
+                            time_now,
+                            date_now
+
+                        ])
+
+                    marked_students.add(name)
+
+                    status = "Attendance Marked"
+
+                    color = (0,255,0)
+
+                    print("✅ Attendance Marked")
+
+                    # SEND EMAIL
+
+                    send_email(
+
+                        name,
+                        subject,
+                        time_now
+
+                    )
+
+                # RECTANGLE
+
+                cv2.rectangle(
+
+                    frame,
+                    (x,y),
+                    (x+w,y+h),
+                    color,
+                    2
+
+                )
+
+                cv2.putText(
+
+                    frame,
+                    f"{name}",
+
+                    (x,y-10),
+
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.9,
+
+                    color,
+                    2
+
+                )
+
             else:
-                detected_name = "UNKNOWN"
 
-        cv2.imshow("Attendance - Press Q to Exit", img)
+                detected_name = "Unknown"
 
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+                status = "Face Not Recognized"
+
+                cv2.rectangle(
+
+                    frame,
+                    (x,y),
+                    (x+w,y+h),
+                    (0,0,255),
+                    2
+
+                )
+
+                cv2.putText(
+
+                    frame,
+                    "Unknown",
+
+                    (x,y-10),
+
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.9,
+
+                    (0,0,255),
+                    2
+
+                )
+
+        cv2.imshow(
+
+            "AI Attendance System",
+            frame
+
+        )
+
+        key = cv2.waitKey(1)
+
+        if key == 13:
+
             break
 
-    cap.release()
+    cam.release()
+
     cv2.destroyAllWindows()

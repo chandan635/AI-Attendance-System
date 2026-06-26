@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Exam Eligibility
+    </title>
+
+    <style>
+
+        body{
+
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            padding:40px;
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+
+            border:1px solid white;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+
+            background:#1e293b;
+        }
+
+        .eligible{
+
+            color:lightgreen;
+            font-weight:bold;
+        }
+
+        .not{
+
+            color:red;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>
+    Exam Eligibility Prediction
+</h1>
+
+<table>
+
+    <tr>
+
+        <th>Name</th>
+        <th>Classes Attended</th>
+        <th>Attendance %</th>
+        <th>Status</th>
+
+    </tr>
+
+    {% for student in results %}
+
+    <tr>
+
+        <td>
+            {{ student.name }}
+        </td>
+
+        <td>
+            {{ student.attended }}
+        </td>
+
+        <td>
+            {{ student.percentage }}%
+        </td>
+
+        <td>
+
+            {% if student.status == "Eligible" %}
+
+            <span class="eligible">
+
+                ✅ Eligible
+
+            </span>
+
+            {% else %}
+
+            <span class="not">
+
+                ❌ Not Eligible
+
+            </span>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+
+</html>
