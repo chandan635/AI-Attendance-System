@@ -72,8 +72,8 @@ log.setLevel(logging.ERROR)
 # COLLEGE LOCATION
 # ==========================================
 
-COLLEGE_LAT = 12.976369109462784
-COLLEGE_LON = 76.03525496750399
+COLLEGE_LAT = 12.595709661942978
+COLLEGE_LON = 76.00322501692638
 
 # ==========================================
 # TRAIN ML MODEL
